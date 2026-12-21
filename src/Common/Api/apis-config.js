@@ -1,5 +1,5 @@
-const _token =
-  "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJVc2VyTmFtZSI6ImZhaXNhbC5zaGFoIiwiVXNlclR5cGUiOiJVIiwiQWNjZXNzRHR0bSI6NjM3NjM2OTc2MDUzMjAyOTYzLCJEZXZpY2UiOiJQT1NUTUFOIiwiQXBwbGljYXRpb25JRCI6IkVSTSJ9.F-CixTix2MERIqVsO1CLoVVJrET_bMaScZReJAwdnRM";
+// No hardcoded token: every call sends the logged-in user's token from localStorage.
+const _token = null;
 const authenticationRequestConfigs = {
   _token: null,
   RequestMethod: "ServiceManager.Login",

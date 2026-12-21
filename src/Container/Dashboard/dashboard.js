@@ -6,6 +6,7 @@ import { UserSelection, } from "../../Routes/routingData";
 import { Loader } from "../../Components/Elements";
 import { useSelector ,useDispatch} from "react-redux";
 import {SomeThingWentWrongRemove} from '../../store/actions/ui-actions'
+import { reportDownloadErrorClear } from '../../store/actions/reports_actions'
 import styles from "../Dashboard/Dashboard.module.css"
 const Dashboard = () => {
   const state = useSelector((state) => state);
@@ -46,6 +47,17 @@ const Dashboard = () => {
       dispatch(SomeThingWentWrongRemove())
     }
   }, [ui.SomeThingWentWrong]);
+  // Excel report download refused by the backend: show its message
+  useEffect(() => {
+    if (reports.downloadError) {
+      setOpen({
+        ...open,
+        open: true,
+        message: reports.downloadError,
+      });
+      dispatch(reportDownloadErrorClear());
+    }
+  }, [reports.downloadError]);
 
   useEffect(() => {
     if (writeOffCases.Loading) {

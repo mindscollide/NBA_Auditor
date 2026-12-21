@@ -6,7 +6,6 @@ import UserImage from "../../../assets/images/user.png";
 import Logo from "../../../assets/images/logo.png";
 import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "../../../store/actions/auth-actions";
-import { getApprovalCount } from "../../../store/actions/wof-approvals-actions";
 import "./header.css";
 import { useHistory } from "react-router-dom";
 import Helper from "../../../Common/Functions/history_logout";
@@ -25,11 +24,8 @@ const Header = ({ Notification, title, UserDetails }) => {
   useEffect(() => {
     Helper.history = history;
   }, []);
-  useEffect(() => {
-    if (Details.userID === 3) {
-      dispatch(getApprovalCount(Details.userID));
-    }
-  }, []);
+  // The WOF FindApprovalCount call was removed: it doesn't exist on the NBA backend
+  // (always 400), and the Auditor has no approvals to count.
 
   // useEffect for Logout in new tab
   useEffect(() => {
