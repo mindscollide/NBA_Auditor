@@ -1,0 +1,42 @@
+.Onlycursor {
+  cursor: pointer !important;
+}
+
+.addBox{
+    display: flex !important;
+    justify-content: center !important;
+    padding: 40px !important;
+}
+
+.editBox{
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 40px !important;
+}
+
+.selecTop{
+    margin-top: 3% !important;
+}
+
+.checkTop{
+    margin-top: 10% !important; 
+}
+
+.groupedTop{
+    margin-top: 7% !important;
+}
+
+.titlepadding{
+    display: flex !important;
+    justify-content: center !important;
+    padding: 40px !important;
+}
+
+.RoleBold{
+    font-weight: bold !important;
+}
+
+.Onlycursor{
+    cursor: pointer !important;
+  }

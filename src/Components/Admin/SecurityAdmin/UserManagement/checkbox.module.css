@@ -1,0 +1,26 @@
+.checkboxTop{
+    margin-top: 20px !important;
+}
+
+.parentCheckbox{
+    color: #025f5c !important;
+    font-weight: 600 !important;
+}
+
+.childCheckbox{
+    margin-top: 10px !important;
+}
+
+.checkboxWidth{
+    width: 100% !important;
+}
+
+.checkboxWidthGroup{
+    width: 100% !important;
+    padding: 10px !important;
+}
+
+.Boxcheck{
+    display: flex !important;
+    flex-direction: column !important;
+}

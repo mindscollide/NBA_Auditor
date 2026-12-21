@@ -1,0 +1,32 @@
+.Pointercursor {
+  cursor: pointer !important;
+  color: blue !important;
+}
+
+.Onlycursor {
+  cursor: pointer !important;
+}
+
+.PendingTop{
+    margin-top: 5% !important;
+}
+
+.PendingMargin{
+    margin-top: 2% !important;
+}
+
+.PendingBox{
+    display: flex !important;
+    justify-content: center !important;
+    padding-bottom: 40px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+.PendingBoxxxx{
+    display: flex !important;
+    justify-content: center !important;
+    padding-bottom: 80px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}

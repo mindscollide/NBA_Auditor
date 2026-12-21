@@ -1,0 +1,22 @@
+.Onlycursor {
+  cursor: pointer !important;
+}
+
+.tabletop{
+    margin-top: 1% !important;
+}
+
+.modalBox{
+    display: flex !important;
+    justify-content: center !important;
+    padding: 10px !important;
+}
+
+.gridText{
+    width: 25% !important;
+    color:#025f5c !important;
+}
+
+.BoxTop{
+    margin-top: 25px !important;
+}

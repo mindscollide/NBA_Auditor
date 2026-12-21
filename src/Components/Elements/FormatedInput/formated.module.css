@@ -1,0 +1,8 @@
+.labelfont{
+    font-size: 0.7rem !important;
+}
+
+.requiredfont{
+    font-size: 0.7rem !important;
+    color: red !important;
+}
