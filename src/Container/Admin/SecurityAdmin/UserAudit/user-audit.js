@@ -1,25 +1,14 @@
-import React, { useState, useEffect } from "react";
-import { Grid, Box } from "@material-ui/core";
-import { Typography, Space } from "antd";
-import AddIcon from "@material-ui/icons/Add";
+import React, { useState } from "react";
+import { Typography, Space, Row, Col } from "antd";
 import { DownloadOutlined } from "@ant-design/icons";
-import Search from "@material-ui/icons/Search";
-import Edit from "@material-ui/icons/Edit";
-import Restore from "@material-ui/icons/Restore";
+import { HistoryOutlined as Restore } from "@ant-design/icons";
 import {
-  removeDashesFromDate,
   DateDisplayFormat,
   DateSendingFormat,
-  removeDashesFromDate2,
 } from "../../../../Common/Functions/date-formatter";
 import {
-  CheckBox,
-  SelectBox,
   Button,
-  Table,
   Loader,
-  GroupedButtons,
-  Modal,
   StartToEndDate,
   TextField,
   Notification,
@@ -179,8 +168,8 @@ const UserAudit = () => {
   return (
     <>
       <Title level={3}>Security Administrator Activity</Title>
-      <Grid container spacing={1}>
-        <Grid item lg={3} md={3} sm={12}>
+      <Row gutter={[8, 8]}>
+        <Col xl={6} lg={6} sm={24}>
           <TextField
             name="UserLDAPAccount"
             fullWidth
@@ -190,8 +179,8 @@ const UserAudit = () => {
             change={handleChange}
             value={State.UserLDAPAccount}
           />
-        </Grid>
-        <Grid item lg={3} md={3} sm={12}>
+        </Col>
+        <Col xl={6} lg={6} sm={24}>
           <TextField
             name="SecurityAdminLDAPAccount"
             fullWidth
@@ -201,8 +190,8 @@ const UserAudit = () => {
             change={handleChange}
             value={State.SecurityAdminLDAPAccount}
           />
-        </Grid>
-        {/* <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        {/* <Col xl={4} lg={4} sm={24}>
           <SelectBox
             label="StatusID"
             change={handleForStatus}
@@ -210,8 +199,8 @@ const UserAudit = () => {
             value={StatusValue}
             propertyName={"Fullname"}
           />
-        </Grid> */}
-        {/* <Grid item lg={2} md={2} sm={12}>
+        </Col> */}
+        {/* <Col xl={4} lg={4} sm={24}>
           <SelectBox
             label="RoleID"
             change={handleForRole}
@@ -219,9 +208,9 @@ const UserAudit = () => {
             value={roleValue}
             propertyName={"Fullname"}
           />
-        </Grid> */}
+        </Col> */}
 
-        <Grid item lg={6} md={6} sm={12}>
+        <Col xl={12} lg={12} sm={24}>
           <StartToEndDate
             // change={datehandler}
             label={"Date Range"}
@@ -234,8 +223,8 @@ const UserAudit = () => {
             endvalue={State.DateTO!==null && State.DateFrom!=="" ?DateDisplayFormat(State.DateTO):null}
             DateRange={true}
           />
-        </Grid>
-        <Grid item lg={6} md={6} sm={12} align="right">
+        </Col>
+        <Col xl={12} lg={12} sm={24} align="right">
           <Space>
             <Button
               text="Download Report"
@@ -246,8 +235,8 @@ const UserAudit = () => {
               ghost
             />
           </Space>
-        </Grid>
-        <Grid item md={6} lg={6} sm={12} align="left">
+        </Col>
+        <Col xl={12} lg={12} sm={24} align="left">
           <Space>
             {/* <Button
               text="Search"
@@ -264,11 +253,11 @@ const UserAudit = () => {
               click={resetData}
             />
           </Space>
-        </Grid>
+        </Col>
         {/* <Grid style={{ marginTop: "1%" }} item lg={12} md={11} sm={12}>
           <Title level={3}>User Status</Title>
-        </Grid> */}
-        {/* <Grid item lg={3} md={3} sm={12}>
+        </Col> */}
+        {/* <Col xl={6} lg={6} sm={24}>
           <Button
             text="Access Details"
             icon={<DownloadOutlined />}
@@ -277,8 +266,8 @@ const UserAudit = () => {
             click={() => dispatch(downloadAccessDetailReport(State))}
             ghost
           />
-        </Grid> */}
-        {/* <Grid item lg={12} md={12} sm={12} align="center">
+        </Col> */}
+        {/* <Col xl={24} lg={24} sm={24} align="center">
           <Space>
             <Button
               text="Download User Status"
@@ -289,8 +278,8 @@ const UserAudit = () => {
               ghost
             />
           </Space>
-        </Grid> */}
-        {/* <Grid item lg={3} md={3} sm={12}>
+        </Col> */}
+        {/* <Col xl={6} lg={6} sm={24}>
           <Button
             text="Login History"
             icon={<DownloadOutlined />}
@@ -299,8 +288,8 @@ const UserAudit = () => {
             click={() => dispatch(downloadLoginHistoryReport(State))}
             ghost
           />
-        </Grid> */}
-        {/* <Grid item lg={3} md={3} sm={12}>
+        </Col> */}
+        {/* <Col xl={6} lg={6} sm={24}>
           <Button
             text="Status Wise"
             icon={<DownloadOutlined />}
@@ -309,8 +298,8 @@ const UserAudit = () => {
             click={() => dispatch(downloadStatusWiseReport(State))}
             ghost
           />
-        </Grid> */}
-        {/* <Grid item lg={3} md={3} sm={12}>
+        </Col> */}
+        {/* <Col xl={6} lg={6} sm={24}>
           <Button
             text="Last Login"
             icon={<DownloadOutlined />}
@@ -319,8 +308,8 @@ const UserAudit = () => {
             click={() => dispatch(lastLoginReport(State))}
             ghost
           />
-        </Grid> */}
-      </Grid>
+        </Col> */}
+      </Row>
       <Notification setOpen={setOpen} open={open.flag} message={open.message} />
       {reports.isLoading ? <Loader /> : null}
     </>

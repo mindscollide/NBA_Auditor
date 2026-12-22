@@ -11,6 +11,7 @@ const initialState = {
   isExecuted: false,
   responseMessage: "",
   actionGrid: [],
+  downloadError: "",
 };
 
 const reportsReducer = (state = initialState, action) => {
@@ -136,6 +137,10 @@ const reportsReducer = (state = initialState, action) => {
 
       case actions.LOADER_REPORT:
       return { ...state, isLoading: false };
+    case actions.REPORT_DOWNLOAD_ERROR:
+      return { ...state, isLoading: false, downloadError: action.message };
+    case actions.REPORT_DOWNLOAD_ERROR_CLEAR:
+      return { ...state, downloadError: "" };
     default:
       return { ...state };
   }

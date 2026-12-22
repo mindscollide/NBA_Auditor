@@ -6,16 +6,13 @@ import { UserSelection, } from "../../Routes/routingData";
 import { Loader } from "../../Components/Elements";
 import { useSelector ,useDispatch} from "react-redux";
 import {SomeThingWentWrongRemove} from '../../store/actions/ui-actions'
+import { reportDownloadErrorClear } from '../../store/actions/reports_actions'
 import styles from "../Dashboard/Dashboard.module.css"
 const Dashboard = () => {
   const state = useSelector((state) => state);
 
   const {
     reports,
-    wofApprovals,
-    writeOffCases,
-    findCustomerAccountDetailsFromMisys,
-    findCustomerFromMisys,
     auth,
     ui
   } = state;
@@ -46,25 +43,18 @@ const Dashboard = () => {
       dispatch(SomeThingWentWrongRemove())
     }
   }, [ui.SomeThingWentWrong]);
-
+  // Excel report download refused by the backend: show its message
   useEffect(() => {
-    if (writeOffCases.Loading) {
-      setLoad(true);
+    if (reports.downloadError) {
+      setOpen({
+        ...open,
+        open: true,
+        message: reports.downloadError,
+      });
+      dispatch(reportDownloadErrorClear());
     }
+  }, [reports.downloadError]);
 
-    if (!writeOffCases.Loading) {
-      setLoad(false);
-    }
-  }, [writeOffCases.Loading]);
-
-  useEffect(() => {
-    if (wofApprovals.Loading) {
-      setLoad(true);
-    }
-    if (!wofApprovals.Loading) {
-      setLoad(false);
-    }
-  }, [wofApprovals.Loading]);
   useEffect(() => {
     if (auth.isLoggedIn===true) {
       setOpen({
@@ -74,17 +64,6 @@ const Dashboard = () => {
       });
     }
   }, [auth.isLoggedIn]);
-  // Find customer account from misys loader:
-  useEffect(() => {
-    if (findCustomerFromMisys.isLoading) {
-      setLoad(true);
-    }
-
-    if (!findCustomerFromMisys.isLoading) {
-      setLoad(false);
-    }
-  }, [findCustomerFromMisys.isLoading]);
-
   const token = JSON.parse(localStorage.getItem("token"));
   const UserDetails = JSON.parse(localStorage.getItem("UserDetails"));
   
