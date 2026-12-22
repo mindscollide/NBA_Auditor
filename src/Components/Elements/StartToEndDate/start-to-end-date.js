@@ -1,8 +1,7 @@
 import React from "react";
 import { DatePicker, Space, Typography } from "antd";
-import { Box } from "@material-ui/core";
 import styles from "./Startdate.module.css";
-import moment from "moment";
+import dayjs from "dayjs";
 const StartToEndDate = ({ label, width, size, change, DateRange ,startvalue,endvalue, className}) => {
   const { Text } = Typography;
   const { RangePicker } = DatePicker;
@@ -10,18 +9,19 @@ const StartToEndDate = ({ label, width, size, change, DateRange ,startvalue,endv
   const picker = (e, dateStr) => {
     const date = {
       name: "dater",
-      startDate: dateStr[1] ? dateStr[1] : null,
-      endDate: dateStr[0] ? dateStr[0] : null,
+      // RangePicker gives [start, end]; these were swapped, so every multi-day
+      // range went to the backend as DateFrom > DateTO and returned no rows.
+      startDate: dateStr[0] ? dateStr[0] : null,
+      endDate: dateStr[1] ? dateStr[1] : null,
     };
     change(date, null);
   };
   const disabledDate = (value) => {
     // Can not select future dates
-    return value && value > moment().endOf("day");
+    return value && value > dayjs().endOf("day");
   };
-  console.log(startvalue,endvalue)
   return (
-    <Box className={styles["Boxdate"]}>
+    <div className={styles["Boxdate"]}>
       {label ? <Text 
       // style={{ width: "25%" }}
       className={styles["BoxWidth"]}
@@ -29,14 +29,14 @@ const StartToEndDate = ({ label, width, size, change, DateRange ,startvalue,endv
       <RangePicker
         disabledDate={DateRange ? disabledDate : false}
         onChange={picker}
-        value={startvalue && endvalue?[moment(startvalue, dateFormat), moment(endvalue, dateFormat)]:null}
+        value={startvalue && endvalue?[dayjs(startvalue, dateFormat), dayjs(endvalue, dateFormat)]:null}
         format={dateFormat}
         size={size}
         width={width}
         className={className}
         // style={{ width: `${width}`, marginLeft: "5px" }}
       />
-    </Box>
+    </div>
   );
 };
 

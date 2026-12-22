@@ -349,6 +349,41 @@
   text-transform: none !important;
   padding: 7px 20px !important;
 }
+/* .btnBorderStyledRed.RevertButton {
+  border: 1px solid #ce483e !important;
+  color: #ce483e !important;
+  border-bottom-right-radius: 15px !important;
+  border-bottom-left-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+  border-top-left-radius: 15px !important;
+  padding: 10px 25px 10px 25px !important;
+  font-weight: 600 !important;
+  width: 433px !important;
+} */
+/* MUI v4 Button defaults this app's buttons were built on; the classes
+   above still override them with !important where they set a value. */
+.muiButton:global(.ant-btn) {
+  height: auto;
+  min-width: 64px;
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0.02857em;
+  text-transform: uppercase;
+}
+.muiSmall:global(.ant-btn) {
+  padding: 4px 10px;
+  font-size: 0.8125rem;
+}
+.muiLarge:global(.ant-btn) {
+  padding: 8px 22px;
+  font-size: 0.9375rem;
+}
+
+
+/* Auditor: "Download To Excel" button on the Audit Trial page */
 .btnDarkSolid1 {
   background: #025f5c !important;
   border-color: #025f5c !important;

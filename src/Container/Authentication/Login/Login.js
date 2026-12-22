@@ -1,13 +1,14 @@
 import React, { useRef, useState, useEffect } from "react";
-import { Container, Box, Grid } from "@material-ui/core";
 import styles from "./style.module.css";
 import { Input, Typography } from "antd";
 import { UserOutlined } from "@ant-design/icons";
 import { Button, Loader, Notification } from "../../../Components/Elements";
-import { useHistory, useRouteMatch, Link } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { signIn } from "../../../store/actions/auth-actions";
 import Helper from "../../../Common/Functions/history_logout";
+import { Row, Col } from "antd";
+import MaxWidthContainer from "../../../Components/Elements/MaxWidthContainer/max-width-container";
 
 const Login = () => {
   const state = useSelector((state) => state);
@@ -15,8 +16,8 @@ const Login = () => {
   const dispatch = useDispatch();
   const { auth, ui } = state;
   const { Title } = Typography;
-  const history = useHistory();
-  Helper.history = history;
+  const navigate = useNavigate();
+  Helper.navigate = navigate;
   const [credentials, setCredentials] = useState({
     UserName: "",
     Password: "",
@@ -53,12 +54,9 @@ const Login = () => {
         message: "Please Enter All Credentials",
       });
     } else {
-      dispatch(signIn(credentials, history));
+      dispatch(signIn(credentials, navigate));
     }
   };
-
-  const route = useRouteMatch();
-  const path = route.path;
 
   useEffect(() => {
     document.body.className = "login-page";
@@ -102,13 +100,15 @@ const Login = () => {
     }
   }, [auth.SessionExpeireResponseMessage]);
   return (
-    <Container maxWidth="lg">
+    <MaxWidthContainer>
       <form onSubmit={(e) => validateHandler(e)}>
-        <Box className={styles["firstBox"]}>
-          <Grid container spacing={5}>
-            <Grid item lg={6} md={6} sm={12}></Grid>
-            <Grid item lg={6} md={6} sm={12} align="right">
-              <Box className={styles.loginBody}>
+        <div className={styles["firstBox"]}>
+          {/* MUI Grid containers were width:100% (plus the gutter); a Row in this
+              flex box would otherwise shrink to its content. */}
+          <Row gutter={[40, 40]} style={{ width: "calc(100% + 40px)" }}>
+            <Col xl={12} lg={12} sm={24}></Col>
+            <Col xl={12} lg={12} sm={24} align="right">
+              <div className={styles.loginBody}>
                 <Title level={3} className={styles["loginTitle"]}>
                   Non-Banking Assets
                 </Title>
@@ -149,15 +149,15 @@ const Login = () => {
                 />
 
                 {!auth.isLoggedIn && auth.ResponseMessage !== "" ? (
-                  <Box align="center">
+                  <div align="center">
                     <div className={styles.error + " " + styles.fade}>
                       {auth.ResponseMessage}
                     </div>
-                  </Box>
+                  </div>
                 ) : null}
 
                 <div className={styles["loginbtn"]} />
-                <Box className={styles["loginBoxBtn"]}>
+                <div className={styles["loginBoxBtn"]}>
                   <Button
                     applyClass="btnBorderStyled"
                     text="Login"
@@ -167,15 +167,15 @@ const Login = () => {
                   {/* <Link to="/Signup">
                   <Button applyClass="btnBorderStyledRedSignup" text="Signup" />
                 </Link> */}
-                </Box>
-              </Box>
-            </Grid>
-          </Grid>
-        </Box>
+                </div>
+              </div>
+            </Col>
+          </Row>
+        </div>
       </form>
       <Notification setOpen={setOpen} open={open.open} message={open.message} />
       {auth.Loading ? <Loader /> : null}
-    </Container>
+    </MaxWidthContainer>
   );
 };
 

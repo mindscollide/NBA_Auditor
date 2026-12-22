@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Grid } from "@material-ui/core";
-import { Typography, Space } from "antd";
+import { Typography, Space, Row, Col } from "antd";
 import { useSelector, useDispatch } from "react-redux";
 import { DownloadOutlined } from "@ant-design/icons";
 import {
@@ -117,8 +116,8 @@ const AuditTrial = () => {
   return (
     <>
       <Title level={3}>Audit Trial</Title>
-      <Grid container spacing={1}>
-        <Grid item lg={3} md={3} sm={12}>
+      <Row gutter={[8, 8]}>
+        <Col xl={6} lg={6} sm={24}>
           <TextField
             fullWidth
             name="ReferenceNumber"
@@ -128,8 +127,8 @@ const AuditTrial = () => {
             value={State.ReferenceNumber}
             change={handleChange}
           />
-        </Grid>
-        <Grid item lg={3} md={3} sm={12}>
+        </Col>
+        <Col xl={6} lg={6} sm={24}>
           <TextField
             fullWidth
             name="MisysCode"
@@ -139,8 +138,8 @@ const AuditTrial = () => {
             value={State.MisysCode}
             change={handleChange}
           />
-        </Grid>
-        {/* <Grid item lg={3} md={3} sm={12}>
+        </Col>
+        {/* <Col xl={6} lg={6} sm={24}>
           <TextField
             fullWidth
             name="NPLCode"
@@ -149,8 +148,8 @@ const AuditTrial = () => {
             value={State.NPLCode}
             change={handleChange}
           />
-        </Grid> */}
-        <Grid item lg={3} md={3} sm={12}>
+        </Col> */}
+        <Col xl={6} lg={6} sm={24}>
           <TextField
             fullWidth
             name="LDAPAccount"
@@ -160,9 +159,9 @@ const AuditTrial = () => {
             value={State.LDAPAccount}
             change={handleChange}
           />
-        </Grid>
+        </Col>
         <div className={styles["SelectAction"]}/>
-        <Grid item lg={3} md={3} sm={12}>
+        <Col xl={6} lg={6} sm={24}>
           <SelectBox
             label="Select Action"
             size="small"
@@ -171,8 +170,8 @@ const AuditTrial = () => {
             value={actionsvalue}
             change={handleChangeForAction}
           />
-        </Grid>
-        <Grid item md={3} lg={3} sm={12}>
+        </Col>
+        <Col xl={6} lg={6} sm={24}>
           <label><b className={styles["ActionOnFont"]}>Action On</b></label>
           <StartToEndDate
             width="400px"
@@ -183,10 +182,10 @@ const AuditTrial = () => {
             DateRange={true}
             key={clearDateSelect}
           />
-        </Grid>
-        <Grid item md={9} lg={9} sm={12}></Grid>
-        <Grid item md={4} lg={4} sm={12}></Grid>
-        <Grid item md={2} lg={2} sm={12}>
+        </Col>
+        <Col xl={18} lg={18} sm={24}></Col>
+        <Col xl={8} lg={8} sm={24}></Col>
+        <Col xl={4} lg={4} sm={24}>
           <Button
             text="Reset"
             icon={<i className="icon-reset"></i>}
@@ -194,11 +193,11 @@ const AuditTrial = () => {
             size="small"
             click={resetData}
           />
-        </Grid>
-        <Grid item md={4} lg={4} sm={12}></Grid>
-        {/* </Grid> */}
+        </Col>
+        <Col xl={8} lg={8} sm={24}></Col>
+        {/* </Col> */}
         {/* <div style={{ marginTop: "8%" }} /> */}
-        <Grid item lg={12} md={12} sm={12} align="right">
+        <Col xl={24} lg={24} sm={24} align="right">
           <Space>
             <Button
               text="Download To Excel"
@@ -209,8 +208,8 @@ const AuditTrial = () => {
               ghost
             />
           </Space>
-        </Grid>
-      </Grid>
+        </Col>
+      </Row>
       {reports.isLoading ? <Loader /> : null}
     </>
   );

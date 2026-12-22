@@ -1,28 +1,25 @@
 import React, { useEffect } from "react";
 import { Layout, Typography, Tooltip } from "antd";
-import Badge from "@material-ui/core/Badge";
-import NotificationsNoneIcon from "@material-ui/icons/NotificationsNone";
 import UserImage from "../../../assets/images/user.png";
 import Logo from "../../../assets/images/logo.png";
 import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "../../../store/actions/auth-actions";
 import "./header.css";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 import Helper from "../../../Common/Functions/history_logout";
 import { disableGoBack } from "../../../store/actions/ui-actions";
 
-const Header = ({ Notification, title, UserDetails }) => {
-  const history = useHistory();
+const Header = ({ title, UserDetails }) => {
+  const navigate = useNavigate();
   const state = useSelector((state) => state);
   const dispatch = useDispatch();
-  const { wofApprovals, ui } = state;
+  const { ui } = state;
   const { Title } = Typography;
   const { Header } = Layout;
   const Details = JSON.parse(localStorage.getItem("UserDetails"));
-  const role = parseInt(JSON.parse(localStorage.getItem("role")));
-  Helper.history = history;
+  Helper.navigate = navigate;
   useEffect(() => {
-    Helper.history = history;
+    Helper.navigate = navigate;
   }, []);
   // The WOF FindApprovalCount call was removed: it doesn't exist on the NBA backend
   // (always 400), and the Auditor has no approvals to count.
@@ -54,7 +51,7 @@ const Header = ({ Notification, title, UserDetails }) => {
       if (value == "true") {
         console.log("ali12345", value == "true", 3);
         if (newTabCount2 - 1 == 0) {
-          dispatch(signOut(history));
+          dispatch(signOut(navigate));
           window.localStorage.isMySessionActive = "false";
         } else {
           window.localStorage.isMySessionActive = "false";
@@ -93,22 +90,10 @@ const Header = ({ Notification, title, UserDetails }) => {
             </div>
           </Tooltip>
         )}
-        {/* its notification icon */}
-        {Notification !== null && Notification === true ? (
-          <div className="notify">
-            <Badge
-              badgeContent={wofApprovals.ApprovalsCount}
-              color="secondary"
-              overlap="circular"
-            >
-              <NotificationsNoneIcon fontSize="large" className="noti-icon" />
-            </Badge>
-          </div>
-        ) : null}
         {/* its logout button */}
         <Tooltip placement="bottom" title="Logout">
           <div className="logout-icon-section">
-            <div onClick={() => dispatch(signOut(history))}>
+            <div onClick={() => dispatch(signOut(navigate))}>
               <div className="logout-icon">
                 <i className="icon-login icon-size-one "></i>
               </div>

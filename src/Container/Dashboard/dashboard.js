@@ -13,10 +13,6 @@ const Dashboard = () => {
 
   const {
     reports,
-    wofApprovals,
-    writeOffCases,
-    findCustomerAccountDetailsFromMisys,
-    findCustomerFromMisys,
     auth,
     ui
   } = state;
@@ -60,24 +56,6 @@ const Dashboard = () => {
   }, [reports.downloadError]);
 
   useEffect(() => {
-    if (writeOffCases.Loading) {
-      setLoad(true);
-    }
-
-    if (!writeOffCases.Loading) {
-      setLoad(false);
-    }
-  }, [writeOffCases.Loading]);
-
-  useEffect(() => {
-    if (wofApprovals.Loading) {
-      setLoad(true);
-    }
-    if (!wofApprovals.Loading) {
-      setLoad(false);
-    }
-  }, [wofApprovals.Loading]);
-  useEffect(() => {
     if (auth.isLoggedIn===true) {
       setOpen({
         ...open,
@@ -86,17 +64,6 @@ const Dashboard = () => {
       });
     }
   }, [auth.isLoggedIn]);
-  // Find customer account from misys loader:
-  useEffect(() => {
-    if (findCustomerFromMisys.isLoading) {
-      setLoad(true);
-    }
-
-    if (!findCustomerFromMisys.isLoading) {
-      setLoad(false);
-    }
-  }, [findCustomerFromMisys.isLoading]);
-
   const token = JSON.parse(localStorage.getItem("token"));
   const UserDetails = JSON.parse(localStorage.getItem("UserDetails"));
   
