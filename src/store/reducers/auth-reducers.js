@@ -5,7 +5,6 @@ const initialState = {
   isLoggedIn: false,
   Loading: false,
   ResponseMessage: "",
-  isSignUp: false,
   departments: null,
   roles: null,
   Token: "",
@@ -39,28 +38,6 @@ const reducer = (state = initialState, action) => {
         Loading: false,
         ResponseMessage: action.message,
       };
-    case actions.SIGN_UP_INIT:
-      return { ...state, Loading: true };
-    case actions.SIGN_UP_SUCCESS:
-      // localStorage.setItem("token", JSON.stringify(action.response.token));
-      // localStorage.setItem("role", JSON.stringify(action.response.roleID));
-      // localStorage.setItem("UserDetails", JSON.stringify(action.response));
-      return {
-        ...state,
-        UserDetails: action.response,
-        isLoggedIn: true,
-        Loading: false,
-        ResponseMessage: action.message,
-      };
-    case actions.SIGN_UP_FAIL:
-      return {
-        ...state,
-        UserDetails: action.response,
-        isLoggedIn: false,
-        Loading: false,
-        ResponseMessage: action.message,
-      };
-
     case actions.SIGN_OUT:
       // localStorage.removeItem("token");
       // localStorage.removeItem("role");

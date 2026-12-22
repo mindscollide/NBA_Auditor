@@ -1,6 +1,5 @@
-import React, { memo, useState } from "react";
+import React, { memo } from "react";
 import { Select } from "antd";
-import { CaretDownOutlined } from "@ant-design/icons";
 import styles from "../../field.module.css";
 
 const content = ["No Data Found"];
@@ -36,7 +35,6 @@ const SelectBox = memo(
     propertyName,
     disable,
   }) => {
-    const [focused, setFocused] = useState(false);
     const options = option ? option : content;
     const isEmpty =
       value === "" ||
@@ -76,18 +74,10 @@ const SelectBox = memo(
       change(null, idx === undefined ? null : options[idx]);
     };
 
-    // Label inside the empty field at rest, on the border otherwise (MUI).
-    const resting = label && selected === undefined && !focused;
     return (
       <div className={styles.wrapper}>
         {label ? (
-          <span
-            className={
-              resting
-                ? styles.restingLabel + " " + styles.restingLabelSelect
-                : styles.floatingLabel
-            }
-          >
+          <span className={styles.floatingLabel}>
             {label}
             {required ? <span className={styles.required}> *</span> : null}
           </span>
@@ -95,18 +85,12 @@ const SelectBox = memo(
         <Select
           showSearch
           disabled={disable}
-          onFocus={(e) => {
-            setFocused(true);
-            if (focus) focus(e);
-          }}
-          onBlur={() => setFocused(false)}
+          onFocus={focus}
           id={name}
           value={selected}
-          placeholder={resting ? undefined : placeholder && placeholder}
+          placeholder={placeholder && placeholder}
           size="large"
           className={styles.field}
-          // MUI Autocomplete's filled drop-down arrow
-          suffix={<CaretDownOutlined className={styles.selectArrow} />}
           options={antdOptions}
           style={{ width: width ? width : "100%" }}
           onChange={handleChange}
