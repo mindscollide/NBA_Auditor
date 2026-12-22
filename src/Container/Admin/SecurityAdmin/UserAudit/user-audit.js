@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { Typography, Space, Row, Col } from "antd";
+import { Typography, Row, Col } from "antd";
 import { DownloadOutlined } from "@ant-design/icons";
-import { HistoryOutlined as Restore } from "@ant-design/icons";
 import {
   DateDisplayFormat,
   DateSendingFormat,
@@ -14,7 +13,6 @@ import {
   Notification,
 } from "../../../../Components/Elements";
 
-import styles from "./user.module.css";
 
 import { securityAdminActivityReport } from "../../../../store/actions/reports_actions"
 // import { userAuditActivityReport } from "../../../../store/actions/reports_actions";
@@ -165,9 +163,10 @@ const UserAudit = () => {
     }
   };
   console.log(State);
+  // Layout follows NBA_MAIN's report pages (see audit-trail.js).
   return (
     <>
-      <Title level={3}>Security Administrator Activity</Title>
+      <Title level={4}>Security Administrator Activity</Title>
       <Row gutter={[8, 8]}>
         <Col xl={6} lg={6} sm={24}>
           <TextField
@@ -191,124 +190,39 @@ const UserAudit = () => {
             value={State.SecurityAdminLDAPAccount}
           />
         </Col>
-        {/* <Col xl={4} lg={4} sm={24}>
-          <SelectBox
-            label="StatusID"
-            change={handleForStatus}
-            option={status}
-            value={StatusValue}
-            propertyName={"Fullname"}
-          />
-        </Col> */}
-        {/* <Col xl={4} lg={4} sm={24}>
-          <SelectBox
-            label="RoleID"
-            change={handleForRole}
-            option={role}
-            value={roleValue}
-            propertyName={"Fullname"}
-          />
-        </Col> */}
-
-        <Col xl={12} lg={12} sm={24}>
+        <Col xl={6} lg={6} sm={24}>
           <StartToEndDate
-            // change={datehandler}
-            label={"Date Range"}
+            label="Date Range"
             width="100%!important"
             size="large"
             change={setDate}
             key={clearDateSelect}
-
-            startvalue={State.DateFrom!==null && State.DateFrom!==""? DateDisplayFormat(State.DateFrom):null}
-            endvalue={State.DateTO!==null && State.DateFrom!=="" ?DateDisplayFormat(State.DateTO):null}
+            startvalue={State.DateFrom !== null && State.DateFrom !== "" ? DateDisplayFormat(State.DateFrom) : null}
+            endvalue={State.DateTO !== null && State.DateFrom !== "" ? DateDisplayFormat(State.DateTO) : null}
             DateRange={true}
           />
         </Col>
-        <Col xl={12} lg={12} sm={24} align="right">
-          <Space>
-            <Button
-              text="Download Report"
-              icon={<DownloadOutlined />}
-              applyClass="btnSecondarySolid2Search"
-              size="small"
-              click={() => dispatch(securityAdminActivityReport(State))}
-              ghost
-            />
-          </Space>
+        <Col xl={6} lg={6} sm={24}></Col>
+        <Col xl={8} lg={8} sm={24}></Col>
+        <Col xl={4} lg={4} sm={24} align="right">
+          <Button
+            text="Download"
+            icon={<DownloadOutlined />}
+            applyClass="btnSecondarySolid2Search"
+            size="small"
+            click={() => dispatch(securityAdminActivityReport(State))}
+          />
         </Col>
-        <Col xl={12} lg={12} sm={24} align="left">
-          <Space>
-            {/* <Button
-              text="Search"
-              icon={<Search />}
-              applyClass="btnDarkSolid"
-              size="small"
-              // click={()=>dispatch(SearchApprovalFlow(State.ApprovalFlowName,State.ApprovalFlowDescription))}
-            /> */}
-            <Button
-              text="Reset"
-              icon={<Restore />}
-              applyClass="btnSecondarySolidReset"
-              size="small"
-              click={resetData}
-            />
-          </Space>
+        <Col xl={4} lg={4} sm={24}>
+          <Button
+            text="Reset"
+            icon={<i className="icon-reset"></i>}
+            applyClass="btnSecondarySolidReset"
+            size="small"
+            click={resetData}
+          />
         </Col>
-        {/* <Grid style={{ marginTop: "1%" }} item lg={12} md={11} sm={12}>
-          <Title level={3}>User Status</Title>
-        </Col> */}
-        {/* <Col xl={6} lg={6} sm={24}>
-          <Button
-            text="Access Details"
-            icon={<DownloadOutlined />}
-            applyClass="btnDarkSolid"
-            size="small"
-            click={() => dispatch(downloadAccessDetailReport(State))}
-            ghost
-          />
-        </Col> */}
-        {/* <Col xl={24} lg={24} sm={24} align="center">
-          <Space>
-            <Button
-              text="Download User Status"
-              icon={<DownloadOutlined />}
-              applyClass="btnDarkSolid"
-              size="small"
-              click={() => dispatch(securityAdminActivityReport(State))}
-              ghost
-            />
-          </Space>
-        </Col> */}
-        {/* <Col xl={6} lg={6} sm={24}>
-          <Button
-            text="Login History"
-            icon={<DownloadOutlined />}
-            applyClass="btnDarkSolid"
-            size="small"
-            click={() => dispatch(downloadLoginHistoryReport(State))}
-            ghost
-          />
-        </Col> */}
-        {/* <Col xl={6} lg={6} sm={24}>
-          <Button
-            text="Status Wise"
-            icon={<DownloadOutlined />}
-            applyClass="btnDarkSolid"
-            size="small"
-            click={() => dispatch(downloadStatusWiseReport(State))}
-            ghost
-          />
-        </Col> */}
-        {/* <Col xl={6} lg={6} sm={24}>
-          <Button
-            text="Last Login"
-            icon={<DownloadOutlined />}
-            applyClass="btnDarkSolid"
-            size="small"
-            click={() => dispatch(lastLoginReport(State))}
-            ghost
-          />
-        </Col> */}
+        <Col xl={8} lg={8} sm={24}></Col>
       </Row>
       <Notification setOpen={setOpen} open={open.flag} message={open.message} />
       {reports.isLoading ? <Loader /> : null}

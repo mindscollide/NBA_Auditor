@@ -1,16 +1,26 @@
 import React from "react";
-import { DatePicker, Space, Typography } from "antd";
-import styles from "./Startdate.module.css";
+import { DatePicker } from "antd";
 import dayjs from "dayjs";
-const StartToEndDate = ({ label, width, size, change, DateRange ,startvalue,endvalue, className}) => {
-  const { Text } = Typography;
+import styles from "../field.module.css";
+
+const StartToEndDate = ({
+  label,
+  width,
+  size,
+  change,
+  DateRange,
+  startvalue,
+  endvalue,
+  required,
+}) => {
   const { RangePicker } = DatePicker;
-  let dateFormat = "DD-MM-YYYY"
+  let dateFormat = "DD-MM-YYYY";
   const picker = (e, dateStr) => {
     const date = {
       name: "dater",
-      // RangePicker gives [start, end]; these were swapped, so every multi-day
-      // range went to the backend as DateFrom > DateTO and returned no rows.
+      // Auditor: RangePicker gives [start, end]. NBA_MAIN's copy returns them
+      // swapped and each MAIN page swaps them back; the Auditor's pages use
+      // startDate as DateFrom, so the order is fixed here instead.
       startDate: dateStr[0] ? dateStr[0] : null,
       endDate: dateStr[1] ? dateStr[1] : null,
     };
@@ -21,20 +31,23 @@ const StartToEndDate = ({ label, width, size, change, DateRange ,startvalue,endv
     return value && value > dayjs().endOf("day");
   };
   return (
-    <div className={styles["Boxdate"]}>
-      {label ? <Text 
-      // style={{ width: "25%" }}
-      className={styles["BoxWidth"]}
-      >{label}</Text> : null}
+    <div className={label ? styles.wrapper : undefined}
+      style={{ display: "flex", alignItems: "center" }}>
+      {label ? <span className={styles.floatingLabel}>{label}</span> : null}
       <RangePicker
         disabledDate={DateRange ? disabledDate : false}
         onChange={picker}
-        value={startvalue && endvalue?[dayjs(startvalue, dateFormat), dayjs(endvalue, dateFormat)]:null}
+        value={
+          startvalue && endvalue
+            ? [dayjs(startvalue, dateFormat), dayjs(endvalue, dateFormat)]
+            : null
+        }
         format={dateFormat}
         size={size}
-        width={width}
-        className={className}
-        // style={{ width: `${width}`, marginLeft: "5px" }}
+        // callers pass e.g. "100%!important", which is not a valid inline style
+        // value (the browser drops it); keep just the width, default full width
+        style={{ width: width ? String(width).replace("!important", "").trim() : "100%" }}
+        required={required}
       />
     </div>
   );

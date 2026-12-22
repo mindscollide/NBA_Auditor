@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { Typography, Space, Row, Col } from "antd";
+import { Typography, Row, Col } from "antd";
 import { useSelector, useDispatch } from "react-redux";
 import { DownloadOutlined } from "@ant-design/icons";
 import {
   getAuditActionList,
   userAuditActivityReport,
 } from "../../../../store/actions/reports_actions";
-import styles from "../SecurityAuditor.module.css";
 
 import {
   TextField,
@@ -19,7 +18,7 @@ import {
   DateDisplayFormat,
   DateSendingFormat,
 } from "../../../../Common/Functions/date-formatter";
-const AuditTrial = () => {
+const AuditTrail = () => {
   const { Title } = Typography;
   const state = useSelector((state) => state);
   const { reports } = state;
@@ -113,9 +112,12 @@ const AuditTrial = () => {
     });
   };
   console.log(State);
+  // Layout follows NBA_MAIN's report pages (Reports - Non-Banking Assets):
+  // a level-4 title, floating-label fields four to a row, and the
+  // Download / Reset pair centred under them.
   return (
     <>
-      <Title level={3}>Audit Trial</Title>
+      <Title level={4}>Audit Trail</Title>
       <Row gutter={[8, 8]}>
         <Col xl={6} lg={6} sm={24}>
           <TextField
@@ -139,16 +141,6 @@ const AuditTrial = () => {
             change={handleChange}
           />
         </Col>
-        {/* <Col xl={6} lg={6} sm={24}>
-          <TextField
-            fullWidth
-            name="NPLCode"
-            label="Borrower NPL Code"
-            size="small"
-            value={State.NPLCode}
-            change={handleChange}
-          />
-        </Col> */}
         <Col xl={6} lg={6} sm={24}>
           <TextField
             fullWidth
@@ -160,21 +152,20 @@ const AuditTrial = () => {
             change={handleChange}
           />
         </Col>
-        <div className={styles["SelectAction"]}/>
         <Col xl={6} lg={6} sm={24}>
           <SelectBox
             label="Select Action"
             size="small"
-            height="10px!important"
             option={actionsList}
             value={actionsvalue}
             change={handleChangeForAction}
           />
         </Col>
         <Col xl={6} lg={6} sm={24}>
-          <label><b className={styles["ActionOnFont"]}>Action On</b></label>
+          {/* label on the border, like the fields above */}
           <StartToEndDate
-            width="400px"
+            label="Action On"
+            width="100%!important"
             size="large"
             change={setDate}
             startvalue={State.DateFrom !== null && State.DateFrom !== "" ? DateDisplayFormat(State.DateFrom) : null}
@@ -185,6 +176,15 @@ const AuditTrial = () => {
         </Col>
         <Col xl={18} lg={18} sm={24}></Col>
         <Col xl={8} lg={8} sm={24}></Col>
+        <Col xl={4} lg={4} sm={24} align="right">
+          <Button
+            text="Download"
+            icon={<DownloadOutlined />}
+            applyClass="btnSecondarySolid2Search"
+            size="small"
+            click={() => dispatch(userAuditActivityReport(State))}
+          />
+        </Col>
         <Col xl={4} lg={4} sm={24}>
           <Button
             text="Reset"
@@ -195,24 +195,10 @@ const AuditTrial = () => {
           />
         </Col>
         <Col xl={8} lg={8} sm={24}></Col>
-        {/* </Col> */}
-        {/* <div style={{ marginTop: "8%" }} /> */}
-        <Col xl={24} lg={24} sm={24} align="right">
-          <Space>
-            <Button
-              text="Download To Excel"
-              icon={<DownloadOutlined />}
-              applyClass="btnDarkSolid1"
-              size="small"
-              click={() => dispatch(userAuditActivityReport(State))}
-              ghost
-            />
-          </Space>
-        </Col>
       </Row>
       {reports.isLoading ? <Loader /> : null}
     </>
   );
 };
 
-export default AuditTrial;
+export default AuditTrail;

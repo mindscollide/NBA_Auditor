@@ -1,21 +1,28 @@
 import React, { useRef, useState, useEffect } from "react";
 import styles from "./style.module.css";
-import { Input, Typography } from "antd";
-import { UserOutlined } from "@ant-design/icons";
-import { Button, Loader, Notification } from "../../../Components/Elements";
+import { Input } from "antd";
+import {
+  UserOutlined,
+  LockOutlined,
+  EyeOutlined,
+  EyeInvisibleOutlined,
+} from "@ant-design/icons";
+import { Loader, Notification, AuthLayout } from "../../../Components/Elements";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { signIn } from "../../../store/actions/auth-actions";
 import Helper from "../../../Common/Functions/history_logout";
-import { Row, Col } from "antd";
-import MaxWidthContainer from "../../../Components/Elements/MaxWidthContainer/max-width-container";
+import { APP_NAME } from "../../../Common/app-name";
+import ErrorBar from "./ErrorBar/error-bar";
 
+// NBA_MAIN's split-screen login (AuthLayout), for the Auditor: same look and
+// field checks, but no Sign Up (the Auditor app has no sign-up page) and the
+// subtitle names the Auditor portal. signIn still accepts role 3 only.
 const Login = () => {
-  const state = useSelector((state) => state);
+  const auth = useSelector((state) => state.auth);
+  const ui = useSelector((state) => state.ui);
   const UserIDInput = useRef(null);
   const dispatch = useDispatch();
-  const { auth, ui } = state;
-  const { Title } = Typography;
   const navigate = useNavigate();
   Helper.navigate = navigate;
   const [credentials, setCredentials] = useState({
@@ -27,6 +34,9 @@ const Login = () => {
     open: false,
     message: "",
   });
+  const [showPassword, setShowPassword] = useState(false);
+  // inline field errors, as in NBA_MAIN (no auto-disappearing message)
+  const [errors, setErrors] = useState({ UserName: "", Password: "" });
   const setCredentialHandler = (e) => {
     if (e.target.name === "Password") {
       let numChars = e.target.value;
@@ -43,29 +53,26 @@ const Login = () => {
       setCredentials({ ...credentials, [e.target.name]: e.target.value });
     }
   };
-
   const validateHandler = (e) => {
+    // always stay on the page: an empty submit would otherwise reload it
     e.preventDefault();
-
-    if (credentials.UserName === "" || credentials.Password === "") {
-      setOpen({
-        ...open,
-        open: true,
-        message: "Please Enter All Credentials",
-      });
-    } else {
-      dispatch(signIn(credentials, navigate));
-    }
+    const newErrors = {
+      UserName: credentials.UserName.trim() === "" ? "Please enter LDAP ID" : "",
+      Password: credentials.Password === "" ? "Password must not be empty" : "",
+    };
+    setErrors(newErrors);
+    if (newErrors.UserName || newErrors.Password) return;
+    dispatch(signIn(credentials, navigate));
   };
 
   useEffect(() => {
+    Helper.navigate = navigate;
     document.body.className = "login-page";
     return () => {
       document.body.className = "";
     };
   }, [credentials]);
   useEffect(() => {
-    console.log(ui.SomeThingWentWrong);
     if (ui.SomeThingWentWrong === true) {
       setOpen({
         ...open,
@@ -85,7 +92,6 @@ const Login = () => {
       auth.SessionExpeireResponseMessage !== "" &&
       auth.SessionExpeireResponseMessage !== undefined
     ) {
-      console.log("hi", ui.SessionExpeireResponseMessage);
       setOpen({
         ...open,
         open: true,
@@ -100,82 +106,64 @@ const Login = () => {
     }
   }, [auth.SessionExpeireResponseMessage]);
   return (
-    <MaxWidthContainer>
-      <form onSubmit={(e) => validateHandler(e)}>
-        <div className={styles["firstBox"]}>
-          {/* MUI Grid containers were width:100% (plus the gutter); a Row in this
-              flex box would otherwise shrink to its content. */}
-          <Row gutter={[40, 40]} style={{ width: "calc(100% + 40px)" }}>
-            <Col xl={12} lg={12} sm={24}></Col>
-            <Col xl={12} lg={12} sm={24} align="right">
-              <div className={styles.loginBody}>
-                <Title level={3} className={styles["loginTitle"]}>
-                  Non-Banking Assets
-                </Title>
-                <div className={styles["titlemarginTop"]} />
-                <Title level={5} className={styles["titleUserId"]}>
-                  User ID
-                </Title>
+    <>
+      <AuthLayout>
+        <form onSubmit={(e) => validateHandler(e)} className={styles.form}>
+          <h1 className={styles.formTitle}>{APP_NAME}</h1>
+          <h1 className={styles.formTitle}>Sign in to the Auditor Portal</h1>
+          <p className={styles.formSubtitle}>Use your LDAP User ID and password</p>
 
-                <Input
-                  name="UserName"
-                  size="large"
-                  placeholder="User ID"
-                  prefix={<UserOutlined />}
-                  onChange={setCredentialHandler}
-                  value={credentials.UserName}
-                  ref={UserIDInput}
-                  autoComplete="off"
-                />
-                <div className={styles["titlemarginTop"]} />
-                <Title level={5} className={styles["titleUserId"]}>
-                  Password
-                </Title>
-                <Input
-                  // type="password"
-                  name="Password"
-                  size="large"
-                  placeholder="password"
-                  onChange={setCredentialHandler}
-                  // value={credentials.Password}
-                  // autoComplete="off"
-                  // value={credentials.fakePassword}
-                  autoComplete="new-password"
-                  // style={{
-                  //   webkitTextSecurity: "disc",
-                  // }}
-                  className={styles["webkitpasssword"]}
-                  type="text"
-                />
+          <Input
+            name="UserName"
+            size="large"
+            placeholder="User ID"
+            prefix={<UserOutlined />}
+            onChange={setCredentialHandler}
+            value={credentials.UserName}
+            ref={UserIDInput}
+            autoComplete="off"
+            className={styles.field}
+            status={errors.UserName ? "error" : ""}
+          />
+          <Input
+            status={errors.Password ? "error" : ""}
+            name="Password"
+            size="large"
+            placeholder="Password"
+            prefix={<LockOutlined />}
+            suffix={
+              <span
+                className={styles.eye}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setShowPassword((shown) => !shown)}
+              >
+                {showPassword ? <EyeOutlined /> : <EyeInvisibleOutlined />}
+              </span>
+            }
+            onChange={setCredentialHandler}
+            autoComplete="off"
+            className={`${styles.field} ${showPassword ? "" : styles.passwordInputField}`}
+            type="text"
+          />
+          {errors.UserName && <ErrorBar errorText={errors.UserName} />}
+          {errors.Password && !errors.UserName && (
+            <ErrorBar errorText={errors.Password} />
+          )}
 
-                {!auth.isLoggedIn && auth.ResponseMessage !== "" ? (
-                  <div align="center">
-                    <div className={styles.error + " " + styles.fade}>
-                      {auth.ResponseMessage}
-                    </div>
-                  </div>
-                ) : null}
+          {!auth.isLoggedIn && auth.ResponseMessage !== "" ? (
+            <div className={styles.error + " " + styles.fade}>
+              {auth.ResponseMessage}
+            </div>
+          ) : null}
 
-                <div className={styles["loginbtn"]} />
-                <div className={styles["loginBoxBtn"]}>
-                  <Button
-                    applyClass="btnBorderStyled"
-                    text="Login"
-                    endIcon={<i className="icon-login icon-size-one"></i>}
-                    type="submit"
-                  />
-                  {/* <Link to="/Signup">
-                  <Button applyClass="btnBorderStyledRedSignup" text="Signup" />
-                </Link> */}
-                </div>
-              </div>
-            </Col>
-          </Row>
-        </div>
-      </form>
+          <button type="submit" className={styles.primaryButton}>
+            SIGN IN
+          </button>
+        </form>
+      </AuthLayout>
       <Notification setOpen={setOpen} open={open.open} message={open.message} />
       {auth.Loading ? <Loader /> : null}
-    </MaxWidthContainer>
+    </>
   );
 };
 

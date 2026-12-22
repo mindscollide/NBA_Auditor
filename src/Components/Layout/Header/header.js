@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Layout, Typography, Tooltip } from "antd";
 import UserImage from "../../../assets/images/user.png";
-import Logo from "../../../assets/images/logo.png";
 import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "../../../store/actions/auth-actions";
 import "./header.css";
@@ -9,11 +8,15 @@ import { useNavigate } from "react-router";
 import Helper from "../../../Common/Functions/history_logout";
 import { disableGoBack } from "../../../store/actions/ui-actions";
 
-const Header = ({ title, UserDetails }) => {
+// NBA_MAIN's header: title on the left in teal, the Back / Logout icons in
+// white cards, the user's name and avatar with a teal ring. MAIN's
+// notification bell (System Admin sign-up requests) is left out: the Auditor
+// has nothing to be notified about. The WOF FindApprovalCount call stays
+// removed (it doesn't exist on the NBA backend).
+const Header = ({ title }) => {
   const navigate = useNavigate();
-  const state = useSelector((state) => state);
   const dispatch = useDispatch();
-  const { ui } = state;
+  const ui = useSelector((state) => state.ui);
   const { Title } = Typography;
   const { Header } = Layout;
   const Details = JSON.parse(localStorage.getItem("UserDetails"));
@@ -21,35 +24,23 @@ const Header = ({ title, UserDetails }) => {
   useEffect(() => {
     Helper.navigate = navigate;
   }, []);
-  // The WOF FindApprovalCount call was removed: it doesn't exist on the NBA backend
-  // (always 400), and the Auditor has no approvals to count.
-
-  // useEffect for Logout in new tab
+  // Log out when the last open tab was closed and the app is opened again.
   useEffect(() => {
     // define increment counter part
     const tabsOpen = localStorage.getItem("tabsOpen");
-    console.log("tabsOpen", tabsOpen);
     if (tabsOpen == null) {
       localStorage.setItem("tabsOpen", 1);
     } else {
       localStorage.setItem("tabsOpen", parseInt(tabsOpen) + parseInt(1));
     }
 
-    // define decrement counter part
-    window.onunload = function (e) {
-      const newTabCount = localStorage.getItem("tabsOpen");
-      if (newTabCount !== null) {
-        localStorage.setItem("tabsOpen", newTabCount - 1);
-      }
-    };
+    // the decrement counter part is the "pagehide" listener in index.html
     if (performance.navigation.type == performance.navigation.TYPE_RELOAD) {
       window.localStorage.isMySessionActive = "false";
     } else {
       const newTabCount2 = localStorage.getItem("tabsOpen");
       let value = localStorage.getItem("isMySessionActive");
-      console.log("ali12345", value == "true", 3);
       if (value == "true") {
-        console.log("ali12345", value == "true", 3);
         if (newTabCount2 - 1 == 0) {
           dispatch(signOut(navigate));
           window.localStorage.isMySessionActive = "false";
@@ -59,15 +50,9 @@ const Header = ({ title, UserDetails }) => {
       }
     }
   }, []);
-
   return (
     <Header className="header">
-      {/* logo */}
       <div className="inner-container">
-        <div className="logo-container">
-          <img src={Logo} alt="logo" />
-        </div>
-        {/* middle text */}
         <div className="heading-main-container">
           <Title level={3} className="heading-main">
             {title}
@@ -78,14 +63,13 @@ const Header = ({ title, UserDetails }) => {
           <Tooltip placement="bottom" title="Back">
             <div className="logout-icon-section">
               <div
+                className="header-icon-card"
                 onClick={() => {
                   window.history.back();
                   dispatch(disableGoBack());
                 }}
               >
-                <div className="logout-icon">
-                  <i className="icon-arrow-left icon-size-one "></i>
-                </div>
+                <i className="icon-arrow-left icon-size-one "></i>
               </div>
             </div>
           </Tooltip>
@@ -93,10 +77,11 @@ const Header = ({ title, UserDetails }) => {
         {/* its logout button */}
         <Tooltip placement="bottom" title="Logout">
           <div className="logout-icon-section">
-            <div onClick={() => dispatch(signOut(navigate))}>
-              <div className="logout-icon">
-                <i className="icon-login icon-size-one "></i>
-              </div>
+            <div
+              className="header-icon-card"
+              onClick={() => dispatch(signOut(navigate))}
+            >
+              <i className="icon-login icon-size-one "></i>
             </div>
           </div>
         </Tooltip>
